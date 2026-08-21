@@ -22,7 +22,7 @@ type Outcome struct {
 }
 
 func (s *Service) Decide(ctx context.Context, sessionID, revisionID string, input Input) (Outcome, error) {
-	if err := ctx.Err(); err != nil {
+	if err := domain.CheckContext(ctx); err != nil {
 		return Outcome{}, err
 	}
 	if err := ValidateInput(input); err != nil {
@@ -40,7 +40,7 @@ func (s *Service) Decide(ctx context.Context, sessionID, revisionID string, inpu
 	return Outcome{Revision: revision, Review: reviewed, Timeline: BuildTimeline(s.repository.ListReviews(sessionID))}, nil
 }
 func (s *Service) History(ctx context.Context, sessionID string) ([]Event, error) {
-	if err := ctx.Err(); err != nil {
+	if err := domain.CheckContext(ctx); err != nil {
 		return nil, err
 	}
 	return BuildTimeline(s.repository.ListReviews(sessionID)), nil

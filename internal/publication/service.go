@@ -17,7 +17,7 @@ type Publication struct {
 }
 
 func (s *Service) Compose(ctx context.Context, sessionID string, input ComposeInput) (Publication, error) {
-	if err := ctx.Err(); err != nil {
+	if err := domain.CheckContext(ctx); err != nil {
 		return Publication{}, err
 	}
 	session, err := s.repository.GetSession(sessionID)
@@ -43,7 +43,7 @@ func (s *Service) Compose(ctx context.Context, sessionID string, input ComposeIn
 	return Publication{Edition: edition, Manifest: manifest}, nil
 }
 func (s *Service) Get(ctx context.Context, sessionID, editionID string) (domain.Edition, error) {
-	if err := ctx.Err(); err != nil {
+	if err := domain.CheckContext(ctx); err != nil {
 		return domain.Edition{}, err
 	}
 	return s.repository.GetEdition(sessionID, editionID)
