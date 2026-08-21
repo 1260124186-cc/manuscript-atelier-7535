@@ -43,5 +43,9 @@ func (s *Service) View(ctx context.Context, sessionID string) (domain.SessionVie
 	if err := contextFailure(ctx); err != nil {
 		return domain.SessionView{}, err
 	}
-	return s.repository.SessionView(sessionID)
+	view, err := s.repository.SessionView(sessionID)
+	if err != nil {
+		return domain.SessionView{}, err
+	}
+	return domain.CloneView(view), nil
 }

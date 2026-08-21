@@ -8,7 +8,8 @@ func (r *Repository) SessionView(sessionID string) (domain.SessionView, error) {
 		return domain.SessionView{}, err
 	}
 	view := domain.SessionView{Session: session, Folios: r.ListFolios(sessionID), Revisions: r.ListRevisions(sessionID), Reviews: r.ListReviews(sessionID), Editions: r.ListEditions(sessionID)}
-	return domain.CloneView(view), nil
+	view = domain.CloneView(view)
+	return view, nil
 }
 
 func (r *Repository) ApprovedRevisions(sessionID string) []domain.Revision {

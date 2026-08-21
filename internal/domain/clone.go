@@ -3,14 +3,7 @@ package domain
 func CloneSession(value Session) Session { return value }
 func CloneFolio(value Folio) Folio       { return value }
 
-func CloneRevision(value Revision) Revision {
-	copy := value
-	if value.ReviewedAt != nil {
-		when := *value.ReviewedAt
-		copy.ReviewedAt = &when
-	}
-	return copy
-}
+func CloneRevision(value Revision) Revision { return value }
 
 func CloneReview(value Review) Review { return value }
 
@@ -22,9 +15,9 @@ func CloneEdition(value Edition) Edition {
 
 func CloneView(value SessionView) SessionView {
 	copy := value
-	copy.Folios = append([]Folio(nil), value.Folios...)
-	copy.Revisions = append([]Revision(nil), value.Revisions...)
-	copy.Reviews = append([]Review(nil), value.Reviews...)
-	copy.Editions = append([]Edition(nil), value.Editions...)
+	copy.Folios = value.Folios
+	copy.Revisions = value.Revisions
+	copy.Reviews = value.Reviews
+	copy.Editions = value.Editions
 	return copy
 }

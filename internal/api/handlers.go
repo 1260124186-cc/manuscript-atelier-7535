@@ -35,6 +35,7 @@ func (a *Application) getSession(writer http.ResponseWriter, request *http.Reque
 		writeError(writer, err)
 		return
 	}
+	view = domain.CloneView(view)
 	writeJSON(writer, http.StatusOK, view)
 }
 func (a *Application) createFolio(writer http.ResponseWriter, request *http.Request) {
