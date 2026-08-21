@@ -1,0 +1,15 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "go run ./cmd/server",
+    "startup_timeout_seconds": 20,
+    "health": {"url":"http://127.0.0.1:8088/healthz","method":"GET","status":200,"contains":"\"status\":\"ok\""},
+    "api": {"url":"http://127.0.0.1:8088/demo/transcription","method":"GET","status":200,"contains":"\"state\":\"normalized\""}
+  },
+  "workflow_checks": [
+    {"workflow_id":"open-session","url":"http://127.0.0.1:8088/demo/transcription","method":"GET","status":200,"contains":"\"text\":\"星光 穿过 北窗\""},
+    {"workflow_id":"submit-transcription","url":"http://127.0.0.1:8088/demo/transcription","method":"GET","status":200,"contains":"\"checksum\":"},
+    {"workflow_id":"review-revision","url":"http://127.0.0.1:8088/demo/review","method":"GET","status":200,"contains":"\"state\":\"approved\""},
+    {"workflow_id":"publish-edition","url":"http://127.0.0.1:8088/demo/publication","method":"GET","status":200,"contains":"\"state\":\"published\""}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "name": "manuscript-atelier",
+  "summary": "为文献研究团队协调手稿转录、校阅与校勘稿汇编的本地 HTTP 服务",
+  "user_roles": ["录入员", "校阅员", "编纂员"],
+  "entities": ["研究会话", "页叶", "转录稿", "校阅决定", "校勘稿"],
+  "workflows": [
+    {"id":"open-session","name":"建立研究会话","actor":"录入员","entry":"POST /sessions","steps":["校验标题和来源","创建草稿会话"],"success":"返回新会话标识","failure":"缺少元数据时返回可识别错误","verification":"GET /demo/transcription 显示已规范化转录"},
+    {"id":"submit-transcription","name":"登记并转录页叶","actor":"录入员","entry":"POST /sessions/{id}/folios/{folioID}/revisions","steps":["登记唯一页码","规范化文本并提交送审"],"success":"返回等待校阅的转录稿","failure":"空页码、短文本或已发布会话被拒绝","verification":"GET /demo/transcription 返回 normalized"},
+    {"id":"review-revision","name":"校阅转录稿","actor":"校阅员","entry":"POST /sessions/{id}/revisions/{revisionID}/review","steps":["读取等待校阅的转录稿","记录通过或退回决定"],"success":"转录稿进入通过或退回状态","failure":"重复决定或未知决定被拒绝","verification":"GET /demo/review 返回 approved"},
+    {"id":"publish-edition","name":"汇编校勘稿","actor":"编纂员","entry":"POST /sessions/{id}/editions","steps":["收集已通过的转录稿","按页码生成版本快照"],"success":"返回已发布校勘稿","failure":"没有通过稿时拒绝发布","verification":"GET /demo/publication 返回 published"}
+  ],
+  "module_plan": [
+    {"package":"internal/catalog","workflow_ids":["open-session","submit-transcription","review-revision","publish-edition"]},
+    {"package":"internal/transcription","workflow_ids":["open-session","submit-transcription"]},
+    {"package":"internal/review","workflow_ids":["review-revision"]},
+    {"package":"internal/publication","workflow_ids":["publish-edition"]},
+    {"package":"internal/api","workflow_ids":["open-session","submit-transcription","review-revision","publish-edition"]}
+  ],
+  "interfaces": [
+    {"name":"研究会话与页叶 HTTP 接口","workflow_ids":["open-session","submit-transcription"]},
+    {"name":"转录稿校阅 HTTP 接口","workflow_ids":["review-revision"]},
+    {"name":"校勘稿汇编 HTTP 接口","workflow_ids":["publish-edition"]}
+  ]
+}
