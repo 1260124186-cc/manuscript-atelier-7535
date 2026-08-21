@@ -21,6 +21,9 @@ func writeError(writer http.ResponseWriter, err error) {
 	if errors.Is(err, domain.ErrNotFound) {
 		status = http.StatusNotFound
 	}
+	if errors.Is(err, domain.ErrChecksumRequired) {
+		status = http.StatusUnprocessableEntity
+	}
 	if errors.Is(err, domain.ErrSessionPublished) || errors.Is(err, domain.ErrDuplicateFolio) || errors.Is(err, domain.ErrRevisionFinal) {
 		status = http.StatusConflict
 	}

@@ -35,7 +35,7 @@ func (s *Service) Decide(ctx context.Context, sessionID, revisionID string, inpu
 	status := StatusForDecision(input.Decision)
 	revision, err := s.repository.MarkRevision(sessionID, revisionID, status)
 	if err != nil {
-		return Outcome{}, err
+		return Outcome{Review: reviewed, Timeline: BuildTimeline(s.repository.ListReviews(sessionID))}, err
 	}
 	return Outcome{Revision: revision, Review: reviewed, Timeline: BuildTimeline(s.repository.ListReviews(sessionID))}, nil
 }

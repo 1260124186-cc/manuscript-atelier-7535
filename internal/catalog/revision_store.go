@@ -66,6 +66,10 @@ func (r *Repository) MarkRevision(sessionID, revisionID string, status domain.Re
 			failure = domain.ErrNotFound
 			return
 		}
+		if status == domain.RevisionApproved && value.Checksum == "" {
+			failure = domain.ErrChecksumRequired
+			return
+		}
 		if value.Status.IsFinal() {
 			failure = domain.ErrRevisionFinal
 			return
