@@ -3,7 +3,15 @@ package domain
 func CloneSession(value Session) Session { return value }
 func CloneFolio(value Folio) Folio       { return value }
 
-func CloneRevision(value Revision) Revision { return value }
+// CloneRevision 深拷贝 ReviewedAt 指针，避免响应层就地修改写穿服务内部状态
+func CloneRevision(value Revision) Revision {
+	copy := value
+	if value.ReviewedAt != nil {
+		moment := *value.ReviewedAt
+		copy.ReviewedAt = &moment
+	}
+	return copy
+}
 
 func CloneReview(value Review) Review { return value }
 
