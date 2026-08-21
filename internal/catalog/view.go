@@ -15,7 +15,7 @@ func (r *Repository) ApprovedRevisions(sessionID string) []domain.Revision {
 	all := r.ListRevisions(sessionID)
 	result := make([]domain.Revision, 0, len(all))
 	for _, revision := range all {
-		if revision.Status == domain.RevisionApproved {
+		if revision.Status.IsEditionCandidate() {
 			result = append(result, revision)
 		}
 	}

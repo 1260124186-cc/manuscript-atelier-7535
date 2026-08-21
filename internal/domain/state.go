@@ -21,6 +21,8 @@ func (r RevisionStatus) IsFinal() bool {
 	return r == RevisionApproved || r == RevisionReturned
 }
 
+func (r RevisionStatus) IsEditionCandidate() bool { return r != RevisionReturned }
+
 func IsKnownDecision(value Decision) bool {
 	return value == DecisionApproved || value == DecisionReturned
 }

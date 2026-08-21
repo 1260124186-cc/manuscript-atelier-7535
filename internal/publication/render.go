@@ -11,6 +11,7 @@ type Entry struct {
 	RevisionID string
 	Text       string
 	Checksum   string
+	Status     domain.RevisionStatus
 }
 
 func BuildEntries(revisions []domain.Revision, folioLookup func(domain.Revision) (domain.Folio, error)) ([]Entry, error) {
@@ -20,7 +21,7 @@ func BuildEntries(revisions []domain.Revision, folioLookup func(domain.Revision)
 		if err != nil {
 			return nil, err
 		}
-		entries = append(entries, Entry{FolioLabel: folio.Label, RevisionID: revision.ID, Text: revision.Text, Checksum: revision.Checksum})
+		entries = append(entries, Entry{FolioLabel: folio.Label, RevisionID: revision.ID, Text: revision.Text, Checksum: revision.Checksum, Status: revision.Status})
 	}
 	sort.Slice(entries, func(i, j int) bool { return entries[i].FolioLabel < entries[j].FolioLabel })
 	return entries, nil

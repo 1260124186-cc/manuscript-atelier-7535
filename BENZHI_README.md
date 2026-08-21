@@ -1,4 +1,4 @@
-# manuscript-atelier-7535 Docker 交付说明
+# manuscript-atelier__006 Docker 交付说明
 
 ## 项目概览
 - Manuscript Atelier 是一个面向文献研究团队的本地 HTTP 服务，用于组织手稿页叶、转录稿、校阅决定和校勘稿快照。录入员可以建立研究会话并提交规范化文字，校阅员可以留下通过或退回意见，编纂员可以把已通过内容汇编为稳定版本。
@@ -20,8 +20,8 @@ go run ./cmd/server
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh manuscript-atelier-7535-benzhi linux/amd64
-docker run --rm -it manuscript-atelier-7535-benzhi bash
+./build_benzhi_docker.sh manuscript-atelier__006-benzhi linux/amd64
+docker run --rm -it manuscript-atelier__006-benzhi bash
 ```
 
 ## 环境

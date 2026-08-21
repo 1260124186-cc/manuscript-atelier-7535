@@ -4,6 +4,7 @@ import (
 	"context"
 	"example.com/manuscript-atelier/internal/catalog"
 	"example.com/manuscript-atelier/internal/domain"
+	"strings"
 )
 
 type Service struct{ repository *catalog.Repository }
@@ -32,7 +33,7 @@ func (s *Service) Compose(ctx context.Context, sessionID string, input ComposeIn
 	if err != nil {
 		return Publication{}, err
 	}
-	title := ChooseTitle(input.Title, session.Title)
+	title := ChooseTitle(strings.TrimSpace(input.Title), session.Title)
 	body := Render(session, entries)
 	manifest := NewManifest(session, entries, body)
 	ids := RevisionIDs(entries)
