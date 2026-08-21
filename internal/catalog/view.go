@@ -15,7 +15,8 @@ func (r *Repository) ApprovedRevisions(sessionID string) []domain.Revision {
 	all := r.ListRevisions(sessionID)
 	result := make([]domain.Revision, 0, len(all))
 	for _, revision := range all {
-		if revision.Status.IsEditionCandidate() {
+		// 已冻结版本只收录已通过校阅的转录稿，等待校阅或退回的不得混入
+		if revision.Status == domain.RevisionApproved {
 			result = append(result, revision)
 		}
 	}
