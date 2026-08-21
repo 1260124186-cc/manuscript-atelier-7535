@@ -23,7 +23,7 @@ func statusForError(err error) int {
 	if errors.Is(err, domain.ErrNotFound) {
 		return http.StatusNotFound
 	}
-	if errors.Is(err, domain.ErrSessionPublished) || errors.Is(err, domain.ErrDuplicateFolio) || errors.Is(err, domain.ErrRevisionFinal) {
+	if errors.Is(err, domain.ErrSessionFrozen) || errors.Is(err, domain.ErrSessionPublished) || errors.Is(err, domain.ErrDuplicateFolio) || errors.Is(err, domain.ErrRevisionFinal) {
 		return http.StatusConflict
 	}
 	return http.StatusBadRequest
