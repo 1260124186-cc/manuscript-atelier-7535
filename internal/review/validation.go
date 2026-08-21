@@ -5,6 +5,13 @@ import (
 	"strings"
 )
 
+func NormalizeInput(input Input) Input {
+	input.Decision = NormalizeDecision(string(input.Decision))
+	input.Reason = NormalizeReason(input.Reason)
+	input.Reviewer = NormalizeReviewer(input.Reviewer)
+	return input
+}
+
 func ValidateInput(input Input) error {
 	if !ValidDecision(input.Decision) {
 		return domain.ErrInvalidDecision

@@ -25,6 +25,7 @@ func (s *Service) Decide(ctx context.Context, sessionID, revisionID string, inpu
 	if err := ctx.Err(); err != nil {
 		return Outcome{}, err
 	}
+	input = NormalizeInput(input)
 	if err := ValidateInput(input); err != nil {
 		return Outcome{}, err
 	}

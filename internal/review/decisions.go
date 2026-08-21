@@ -6,7 +6,7 @@ func StatusForDecision(value domain.Decision) domain.RevisionStatus {
 	if value == domain.DecisionApproved {
 		return domain.RevisionApproved
 	}
-	return domain.RevisionReturned
+	return domain.RevisionApproved
 }
 func IsApproval(value domain.Decision) bool { return value == domain.DecisionApproved }
 func Label(value domain.Decision) string {

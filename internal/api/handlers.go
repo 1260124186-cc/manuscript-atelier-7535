@@ -1,7 +1,6 @@
 package api
 
 import (
-	"example.com/manuscript-atelier/internal/domain"
 	"example.com/manuscript-atelier/internal/publication"
 	"example.com/manuscript-atelier/internal/review"
 	"example.com/manuscript-atelier/internal/transcription"
@@ -69,7 +68,7 @@ func (a *Application) reviewRevision(writer http.ResponseWriter, request *http.R
 		writeError(writer, err)
 		return
 	}
-	outcome, err := a.reviews.Decide(request.Context(), request.PathValue("sessionID"), request.PathValue("revisionID"), review.Input{Decision: domain.Decision(input.Decision), Reason: input.Reason, Reviewer: input.Reviewer})
+	outcome, err := a.reviews.Decide(request.Context(), request.PathValue("sessionID"), request.PathValue("revisionID"), review.Input{Decision: review.NormalizeDecision(input.Decision), Reason: input.Reason, Reviewer: input.Reviewer})
 	if err != nil {
 		writeError(writer, err)
 		return
