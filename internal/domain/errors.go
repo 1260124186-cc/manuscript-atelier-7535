@@ -13,6 +13,7 @@ var (
 	ErrInvalidDecision    = errors.New("review decision must be approved or returned")
 	ErrNoApprovedRevision = errors.New("an edition needs at least one approved transcription")
 	ErrInvalidReviewer    = errors.New("reviewer name and reason are required")
+	ErrRequestTooLarge    = errors.New("request body is too large")
 )
 
 type ConflictError struct{ Message string }

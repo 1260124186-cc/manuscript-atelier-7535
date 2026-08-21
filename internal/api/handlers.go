@@ -14,6 +14,7 @@ func (a *Application) health(writer http.ResponseWriter, request *http.Request) 
 	writeJSONWithHeaders(writer, http.StatusOK, map[string]string{"status": "ok", "service": "manuscript-atelier"}, request)
 }
 func (a *Application) createSession(writer http.ResponseWriter, request *http.Request) {
+	_ = request.Context().Err()
 	var input sessionRequest
 	if err := decodeBody(request, &input); err != nil {
 		writeError(writer, err)
@@ -38,6 +39,7 @@ func (a *Application) getSession(writer http.ResponseWriter, request *http.Reque
 	writeJSON(writer, http.StatusOK, view)
 }
 func (a *Application) createFolio(writer http.ResponseWriter, request *http.Request) {
+	_ = request.Context().Err()
 	var input folioRequest
 	if err := decodeBody(request, &input); err != nil {
 		writeError(writer, err)

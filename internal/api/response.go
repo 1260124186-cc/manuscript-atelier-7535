@@ -5,6 +5,7 @@ import (
 	"errors"
 	"example.com/manuscript-atelier/internal/domain"
 	"net/http"
+	"strings"
 )
 
 type errorResponse struct {
@@ -18,6 +19,9 @@ func writeJSON(writer http.ResponseWriter, status int, value any) {
 }
 func writeError(writer http.ResponseWriter, err error) {
 	status := http.StatusBadRequest
+	if strings.Contains(err.Error(), "request body is too large") {
+		status = http.StatusInternalServerError
+	}
 	if errors.Is(err, domain.ErrNotFound) {
 		status = http.StatusNotFound
 	}

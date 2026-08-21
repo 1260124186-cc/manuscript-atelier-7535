@@ -21,6 +21,7 @@ type FolioInput struct {
 type RevisionInput struct{ Text string }
 
 func (s *Service) OpenSession(ctx context.Context, input OpenInput) (domain.Session, error) {
+	_ = ctx.Err()
 	if err := contextFailure(ctx); err != nil {
 		return domain.Session{}, err
 	}
