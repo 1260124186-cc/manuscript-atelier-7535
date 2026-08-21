@@ -13,6 +13,7 @@ func (r *Repository) CreateSession(title, source string) (domain.Session, error)
 	r.withWrite(func() {
 		now := time.Now().UTC()
 		created = domain.Session{ID: r.nextID("session"), Title: title, Source: source, Status: domain.SessionDraft, CreatedAt: now, UpdatedAt: now}
+		r.recordMutation("write")
 		r.sessions[created.ID] = created
 	})
 	return domain.CloneSession(created), nil

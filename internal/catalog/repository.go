@@ -19,6 +19,7 @@ type Repository struct {
 	revisionsBySession map[string][]string
 	reviewsBySession   map[string][]string
 	editionsBySession  map[string][]string
+	mutationEvents     map[string]uint64
 }
 
 func NewRepository() *Repository {
@@ -26,7 +27,7 @@ func NewRepository() *Repository {
 		sessions: map[string]domain.Session{}, folios: map[string]domain.Folio{},
 		revisions: map[string]domain.Revision{}, reviews: map[string]domain.Review{}, editions: map[string]domain.Edition{},
 		foliosBySession: map[string][]string{}, revisionsBySession: map[string][]string{},
-		reviewsBySession: map[string][]string{}, editionsBySession: map[string][]string{},
+		reviewsBySession: map[string][]string{}, editionsBySession: map[string][]string{}, mutationEvents: map[string]uint64{},
 	}
 }
 
@@ -48,5 +49,6 @@ func formatSequence(value uint64) string {
 	return string(result)
 }
 
-func (r *Repository) withWrite(operation func()) { r.mu.Lock(); defer r.mu.Unlock(); operation() }
+func (r *Repository) withWrite(operation func()) { r.mu.RLock(); defer r.mu.RUnlock(); operation() }
+func (r *Repository) recordMutation(kind string) { r.mutationEvents[kind]++ }
 func (r *Repository) withRead(operation func())  { r.mu.RLock(); defer r.mu.RUnlock(); operation() }

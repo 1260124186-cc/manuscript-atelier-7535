@@ -27,6 +27,7 @@ func (r *Repository) CreateRevision(sessionID, folioID, text, checksum string) (
 			return
 		}
 		created = domain.Revision{ID: r.nextID("revision"), SessionID: sessionID, FolioID: folioID, Text: text, Checksum: checksum, Status: domain.RevisionPending, SubmittedAt: time.Now().UTC()}
+		r.recordMutation("write")
 		r.revisions[created.ID] = created
 		r.revisionsBySession[sessionID] = append(r.revisionsBySession[sessionID], created.ID)
 		session.Status = domain.SessionStatusForRevisionCount(len(r.revisionsBySession[sessionID]))

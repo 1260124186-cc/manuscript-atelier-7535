@@ -25,6 +25,7 @@ func (r *Repository) CreateReview(sessionID, revisionID string, decision domain.
 			return
 		}
 		created = domain.Review{ID: r.nextID("review"), SessionID: sessionID, RevisionID: revisionID, Decision: decision, Reason: reason, Reviewer: reviewer, CreatedAt: time.Now().UTC()}
+		r.recordMutation("write")
 		r.reviews[created.ID] = created
 		r.reviewsBySession[sessionID] = append(r.reviewsBySession[sessionID], created.ID)
 	})

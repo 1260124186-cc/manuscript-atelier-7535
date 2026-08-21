@@ -29,6 +29,7 @@ func (r *Repository) CreateFolio(sessionID, label, excerpt string) (domain.Folio
 			}
 		}
 		created = domain.Folio{ID: r.nextID("folio"), SessionID: sessionID, Label: label, Excerpt: excerpt, CreatedAt: time.Now().UTC()}
+		r.recordMutation("write")
 		r.folios[created.ID] = created
 		r.foliosBySession[sessionID] = append(r.foliosBySession[sessionID], created.ID)
 	})
