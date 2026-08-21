@@ -18,7 +18,7 @@ func (r *Repository) CreateRevision(sessionID, folioID, text, checksum string) (
 			return
 		}
 		if !session.Status.AllowsRevision() {
-			failure = domain.ErrSessionPublished
+			failure = domain.ErrSessionFrozen
 			return
 		}
 		folio, ok := r.folios[folioID]

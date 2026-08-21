@@ -17,14 +17,16 @@ func writeJSON(writer http.ResponseWriter, status int, value any) {
 	_ = json.NewEncoder(writer).Encode(value)
 }
 func writeError(writer http.ResponseWriter, err error) {
-	status := http.StatusBadRequest
+	writeJSON(writer, statusForError(err), errorResponse{Error: err.Error()})
+}
+func statusForError(err error) int {
 	if errors.Is(err, domain.ErrNotFound) {
-		status = http.StatusNotFound
+		return http.StatusNotFound
 	}
 	if errors.Is(err, domain.ErrSessionPublished) || errors.Is(err, domain.ErrDuplicateFolio) || errors.Is(err, domain.ErrRevisionFinal) {
-		status = http.StatusConflict
+		return http.StatusConflict
 	}
-	writeJSON(writer, status, errorResponse{Error: err.Error()})
+	return http.StatusBadRequest
 }
 func writeCreated(writer http.ResponseWriter, value any) {
 	writeJSON(writer, http.StatusCreated, value)

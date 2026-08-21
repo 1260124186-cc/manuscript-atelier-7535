@@ -5,6 +5,7 @@ import "errors"
 var (
 	ErrNotFound           = errors.New("requested manuscript resource was not found")
 	ErrSessionPublished   = errors.New("published sessions are immutable")
+	ErrSessionFrozen      = errors.New("session is frozen after publication")
 	ErrDuplicateFolio     = errors.New("folio label already exists in this session")
 	ErrInvalidSession     = errors.New("session title and source are required")
 	ErrInvalidFolio       = errors.New("folio label and excerpt are required")

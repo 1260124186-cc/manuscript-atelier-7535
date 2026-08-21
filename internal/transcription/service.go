@@ -4,6 +4,7 @@ import (
 	"context"
 	"example.com/manuscript-atelier/internal/catalog"
 	"example.com/manuscript-atelier/internal/domain"
+	"fmt"
 )
 
 type Service struct{ repository *catalog.Repository }
@@ -37,7 +38,11 @@ func (s *Service) SubmitRevision(ctx context.Context, sessionID, folioID string,
 		return domain.Revision{}, err
 	}
 	normalized := NormalizeText(input.Text)
-	return s.repository.CreateRevision(sessionID, folioID, normalized, Checksum(normalized))
+	revision, err := s.repository.CreateRevision(sessionID, folioID, normalized, Checksum(normalized))
+	if err != nil {
+		return domain.Revision{}, fmt.Errorf("submit revision: %w", err)
+	}
+	return revision, nil
 }
 func (s *Service) View(ctx context.Context, sessionID string) (domain.SessionView, error) {
 	if err := contextFailure(ctx); err != nil {
