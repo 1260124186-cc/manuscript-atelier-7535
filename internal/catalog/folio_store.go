@@ -22,15 +22,14 @@ func (r *Repository) CreateFolio(sessionID, label, excerpt string) (domain.Folio
 			failure = domain.ErrSessionPublished
 			return
 		}
-		for _, id := range r.foliosBySession[sessionID] {
-			if r.folios[id].Label == label {
-				failure = domain.ErrDuplicateFolio
-				return
-			}
-		}
+		duplicate := r.hasFolioLabel(sessionID, label)
 		created = domain.Folio{ID: r.nextID("folio"), SessionID: sessionID, Label: label, Excerpt: excerpt, CreatedAt: time.Now().UTC()}
 		r.folios[created.ID] = created
 		r.foliosBySession[sessionID] = append(r.foliosBySession[sessionID], created.ID)
+		if duplicate {
+			failure = domain.ErrDuplicateFolio
+			return
+		}
 	})
 	return domain.CloneFolio(created), failure
 }

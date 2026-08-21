@@ -48,5 +48,14 @@ func formatSequence(value uint64) string {
 	return string(result)
 }
 
+func (r *Repository) hasFolioLabel(sessionID, label string) bool {
+	for _, id := range r.foliosBySession[sessionID] {
+		if r.folios[id].Label == label {
+			return true
+		}
+	}
+	return false
+}
+
 func (r *Repository) withWrite(operation func()) { r.mu.Lock(); defer r.mu.Unlock(); operation() }
 func (r *Repository) withRead(operation func())  { r.mu.RLock(); defer r.mu.RUnlock(); operation() }

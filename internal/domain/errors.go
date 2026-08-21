@@ -19,4 +19,5 @@ type ConflictError struct{ Message string }
 
 func (e ConflictError) Error() string { return e.Message }
 
-func IsNotFound(err error) bool { return errors.Is(err, ErrNotFound) }
+func IsNotFound(err error) bool       { return errors.Is(err, ErrNotFound) }
+func IsDuplicateFolio(err error) bool { return errors.Is(err, ErrDuplicateFolio) }

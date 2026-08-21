@@ -30,7 +30,8 @@ func (s *Service) AddFolio(ctx context.Context, sessionID string, input FolioInp
 	if err := contextFailure(ctx); err != nil {
 		return domain.Folio{}, err
 	}
-	return s.repository.CreateFolio(sessionID, normalizeLabel(input.Label), normalizeExcerpt(input.Excerpt))
+	input = normalizeFolio(input)
+	return s.repository.CreateFolio(sessionID, input.Label, input.Excerpt)
 }
 func (s *Service) SubmitRevision(ctx context.Context, sessionID, folioID string, input RevisionInput) (domain.Revision, error) {
 	if err := contextFailure(ctx); err != nil {
