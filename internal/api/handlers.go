@@ -19,7 +19,7 @@ func (a *Application) createSession(writer http.ResponseWriter, request *http.Re
 		writeError(writer, err)
 		return
 	}
-	session, err := a.transcriptions.OpenSession(request.Context(), transcription.OpenInput{Title: input.Title, Source: input.Source})
+	session, err := a.transcriptions.OpenSession(workflowContext(request), transcription.OpenInput{Title: input.Title, Source: input.Source})
 	if err != nil {
 		writeError(writer, err)
 		return

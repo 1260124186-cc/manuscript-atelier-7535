@@ -24,7 +24,8 @@ func (s *Service) OpenSession(ctx context.Context, input OpenInput) (domain.Sess
 	if err := contextFailure(ctx); err != nil {
 		return domain.Session{}, err
 	}
-	return s.repository.CreateSession(cleanTitle(input.Title), cleanSource(input.Source))
+	input.Title, input.Source = cleanTitle(input.Title), cleanSource(input.Source)
+	return s.repository.CreateSession(input.Title, input.Source)
 }
 func (s *Service) AddFolio(ctx context.Context, sessionID string, input FolioInput) (domain.Folio, error) {
 	if err := contextFailure(ctx); err != nil {
