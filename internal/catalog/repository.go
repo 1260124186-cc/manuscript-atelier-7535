@@ -49,6 +49,8 @@ func formatSequence(value uint64) string {
 	return string(result)
 }
 
-func (r *Repository) withWrite(operation func()) { r.mu.RLock(); defer r.mu.RUnlock(); operation() }
+// withWrite 用写锁保证写操作互斥，与读操作也互斥。
+// 读后写（如登记页叶前的判重）必须在同一把写锁内完成，避免并发写入相互覆盖导致会话或页叶丢失。
+func (r *Repository) withWrite(operation func()) { r.mu.Lock(); defer r.mu.Unlock(); operation() }
 func (r *Repository) recordMutation(kind string) { r.mutationEvents[kind]++ }
 func (r *Repository) withRead(operation func())  { r.mu.RLock(); defer r.mu.RUnlock(); operation() }

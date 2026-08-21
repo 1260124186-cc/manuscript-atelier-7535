@@ -23,6 +23,7 @@ func (r *Repository) CreateEdition(sessionID, title, body, digest string, revisi
 			return
 		}
 		created = domain.Edition{ID: r.nextID("edition"), SessionID: sessionID, Title: title, Body: body, Digest: digest, RevisionIDs: append([]string(nil), revisionIDs...), PublishedAt: time.Now().UTC()}
+		r.recordMutation("write")
 		r.editions[created.ID] = created
 		r.editionsBySession[sessionID] = append(r.editionsBySession[sessionID], created.ID)
 		session.Status = domain.SessionPublished
